@@ -103,8 +103,8 @@ function mysql_add_column_if_missing(PDO $pdo, $tableName, $columnName, $columnS
     }
 }
 
-function mysql_supports_votos_ajuste(PDO $pdo) {
-    return DB_TYPE === 'mysql' && mysql_column_exists($pdo, 'candidatos', 'votos_ajuste');
+function mysql_supports_ETC(PDO $pdo) {
+    return DB_TYPE === 'mysql' && mysql_column_exists($pdo, 'candidatos', 'ETC');
 }
 
 function insert_eleitor_from_row(PDO $pdo, $matricula, $nome, $cpf, $jaVotou = 0, $dataVoto = null) {
@@ -327,7 +327,7 @@ function ensure_schema(PDO $pdo) {
         mysql_add_column_if_missing($pdo, 'candidatos', 'nome_completo', "VARCHAR(255) NOT NULL DEFAULT ''");
         mysql_add_column_if_missing($pdo, 'candidatos', 'ativo', 'TINYINT(1) NOT NULL DEFAULT 1');
         mysql_add_column_if_missing($pdo, 'candidatos', 'created_at', 'DATETIME DEFAULT CURRENT_TIMESTAMP');
-        mysql_add_column_if_missing($pdo, 'candidatos', 'votos_ajuste', 'INT NOT NULL DEFAULT 0');
+        mysql_add_column_if_missing($pdo, 'candidatos', 'ETC', 'INT NOT NULL DEFAULT 0');
 
         mysql_add_column_if_missing($pdo, 'event_logs', 'actor_type', "VARCHAR(30) NOT NULL DEFAULT ''");
         mysql_add_column_if_missing($pdo, 'event_logs', 'action', "VARCHAR(80) NOT NULL DEFAULT ''");

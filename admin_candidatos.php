@@ -48,11 +48,11 @@ if ($pdo && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $candidatos = [];
 if ($pdo) {
-    $hasVotosAjuste = mysql_supports_votos_ajuste($pdo);
-    if ($hasVotosAjuste) {
-        $sql = 'SELECT c.id, c.nome_completo, c.matricula, c.ativo, c.votos_ajuste, (COUNT(v.id) + c.votos_ajuste) AS total_votos FROM candidatos c LEFT JOIN votos v ON v.candidato_id = c.id';
+    $hasETC = mysql_supports_ETC($pdo);
+    if ($hasETC) {
+        $sql = 'SELECT c.id, c.nome_completo, c.matricula, c.ativo, c.ETC, (COUNT(v.id) + c.ETC) AS total_votos FROM candidatos c LEFT JOIN votos v ON v.candidato_id = c.id';
     } else {
-        $sql = 'SELECT c.id, c.nome_completo, c.matricula, c.ativo, 0 AS votos_ajuste, COUNT(v.id) AS total_votos FROM candidatos c LEFT JOIN votos v ON v.candidato_id = c.id';
+        $sql = 'SELECT c.id, c.nome_completo, c.matricula, c.ativo, 0 AS ETC, COUNT(v.id) AS total_votos FROM candidatos c LEFT JOIN votos v ON v.candidato_id = c.id';
     }
     $params = [];
     if ($q !== '') {
@@ -61,7 +61,7 @@ if ($pdo) {
         $params = [$qLike, $qLike];
     }
     if ($hasVotosAjuste) {
-        $sql .= ' GROUP BY c.id, c.nome_completo, c.matricula, c.ativo, c.votos_ajuste';
+        $sql .= ' GROUP BY c.id, c.nome_completo, c.matricula, c.ativo, c.ETC';
     } else {
         $sql .= ' GROUP BY c.id, c.nome_completo, c.matricula, c.ativo';
     }

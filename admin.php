@@ -12,10 +12,10 @@ $totalCandidatos = intval($pdo->query('SELECT COUNT(*) FROM candidatos WHERE ati
 
 $resultados = [];
 try {
-    if (mysql_supports_votos_ajuste($pdo)) {
-        $resultados = $pdo->query('SELECT c.nome_completo, c.matricula, c.votos_ajuste, (COUNT(v.id) + c.votos_ajuste) AS total_votos FROM candidatos c LEFT JOIN votos v ON v.candidato_id = c.id WHERE c.ativo = 1 GROUP BY c.id, c.nome_completo, c.matricula, c.votos_ajuste ORDER BY total_votos DESC, c.nome_completo')->fetchAll(PDO::FETCH_ASSOC);
+    if (mysql_supports_ETC($pdo)) {
+        $resultados = $pdo->query('SELECT c.nome_completo, c.matricula, c.ETC, (COUNT(v.id) + c.ETC) AS total_votos FROM candidatos c LEFT JOIN votos v ON v.candidato_id = c.id WHERE c.ativo = 1 GROUP BY c.id, c.nome_completo, c.matricula, c.ETC ORDER BY total_votos DESC, c.nome_completo')->fetchAll(PDO::FETCH_ASSOC);
     } else {
-        $resultados = $pdo->query('SELECT c.nome_completo, c.matricula, 0 AS votos_ajuste, COUNT(v.id) AS total_votos FROM candidatos c LEFT JOIN votos v ON v.candidato_id = c.id WHERE c.ativo = 1 GROUP BY c.id, c.nome_completo, c.matricula ORDER BY total_votos DESC, c.nome_completo')->fetchAll(PDO::FETCH_ASSOC);
+        $resultados = $pdo->query('SELECT c.nome_completo, c.matricula, 0 AS ETC, COUNT(v.id) AS total_votos FROM candidatos c LEFT JOIN votos v ON v.candidato_id = c.id WHERE c.ativo = 1 GROUP BY c.id, c.nome_completo, c.matricula ORDER BY total_votos DESC, c.nome_completo')->fetchAll(PDO::FETCH_ASSOC);
     }
 } catch (Throwable $e) {
     $resultados = [];
